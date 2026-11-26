@@ -1,5 +1,7 @@
 import Reveal from "./Reveal";
-import { site, busPhotos, services, clients } from "../siteConfig";
+import { site, busPhotos, services, clients, pricing } from "../siteConfig";
+
+const inr = (n) => `₹${n.toLocaleString("en-IN")}`;
 
 export default function Home() {
   const tel = site.phone.replace(/[^+\d]/g, "");
@@ -16,6 +18,7 @@ export default function Home() {
           <nav>
             <a href="#about">About</a>
             <a href="#services">Services</a>
+            <a href="#pricing">Pricing</a>
             <a href="#clients">Clients</a>
             <a href="#contact" className="nav-cta">Contact</a>
           </nav>
@@ -90,6 +93,48 @@ export default function Home() {
                   <p>{s.text}</p>
                 </article>
               ))}
+            </div>
+
+            {/* Pricing */}
+            <div id="pricing" className="pricing">
+              <h3 className="pricing-title reveal center">Pricing</h3>
+              <p className="reveal center sub">
+                Stop-wise pricing, per person. Pickup starts from{" "}
+                <strong>{pricing.start}</strong> and ends at{" "}
+                <strong>{pricing.end.name}</strong>, {pricing.end.address}.
+              </p>
+
+              <div className="route reveal">
+                <ol className="stops">
+                  {pricing.stops.map((s, i) => (
+                    <li key={s.name} className="stop">
+                      <span className="stop-dot" aria-hidden="true" />
+                      <span className="stop-name">
+                        {s.name}
+                        {i === 0 && <span className="stop-tag">Start</span>}
+                      </span>
+                      <span className="stop-price">
+                        {inr(s.price)}
+                        <small>/ person</small>
+                      </span>
+                    </li>
+                  ))}
+                  <li className="stop stop-end">
+                    <span className="stop-dot" aria-hidden="true" />
+                    <span className="stop-name">
+                      {pricing.end.name}
+                      <span className="stop-tag">Drop point</span>
+                      <span className="stop-addr">{pricing.end.address}</span>
+                    </span>
+                  </li>
+                </ol>
+              </div>
+
+              <p className="reveal center pricing-note">
+                Per-bus pricing ranges from {inr(pricing.perBus.min)} to{" "}
+                {inr(pricing.perBus.max)}, depending on the number of employees in
+                the bus.
+              </p>
             </div>
           </div>
         </section>

@@ -49,3 +49,23 @@ export const services = [
 ];
 
 export const clients = ["Reliance Life Sciences Pvt. Ltd."];
+
+// Stop-wise pricing (per person). Stops are listed in route order.
+// To change a price, edit the "price" value (in rupees).
+export const pricing = {
+  start: "Pathardi Phata",
+  end: {
+    name: "Reliance Life Sciences Pvt. Ltd.",
+    address: "Akrale MIDC, Dindori, Nashik",
+  },
+  stops: [
+    { name: "Pathardi Phata", price: 3200 },
+    { name: "Lekha Nagar", price: 3200 },
+    { name: "Mumbai Naka", price: 3200 },
+    { name: "Dwarka", price: 3000 },
+    { name: "Bali Mandir", price: 3000 },
+    { name: "Raj Sweets", price: 2600 },
+  ],
+  // Per-bus pricing range, depending on the number of employees in the bus.
+  perBus: { min: 1000, max: 150000 },
+};
